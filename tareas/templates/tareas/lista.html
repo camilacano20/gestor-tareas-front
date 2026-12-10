@@ -15,11 +15,19 @@
         {%endif%}
         {% for tarea in tareas %}
         
-        <div class="tarea {% if tarea.hecha %}hecha{% endif %}">
+        <div class="tarea {% if tarea.realizada %}hecha{% endif %}">
             {{ tarea.titulo }}
         </div>
     {% empty %}
         <p>No hay tareas.</p>
     {% endfor %}
-</body>
+
+    <form method="post" action="{% url 'crear' %}">
+        {% csrf_token %}
+        <input type="text" name="titulo" required minlength="3">
+        <button type="submit">Agregar</button>
+    </form>
+  </body>
 </html>
+
+
