@@ -3,8 +3,12 @@ from . import views
 
 urlpatterns = [
 path("tareas/", views.lista, name="lista"),
-path("", views.lista, name="lista")
+path("", views.lista, name="lista"),
+path("tarea/nueva", views.crear, name="crear"),
+
 ]
+
+
 
     
 
