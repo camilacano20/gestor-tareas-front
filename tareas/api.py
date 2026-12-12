@@ -15,6 +15,18 @@ def crear_tarea(titulo: str):
     respuesta.raise_for_status()
     return respuesta.json()
 
+def completar(tarea_id):
+    tarea = obtener_tarea(tarea_id)
+    body = { "titulo": tarea["titulo"], "realizada": True }
+    respuesta = requests.put(f"{settings.API_URL}/tareas/{tarea_id}", json=body, timeout=TIMEOUT)
+    respuesta.raise_for_status()
+
+def obtener_tarea (tarea_id):
+    respuesta = requests.get(f"{settings.API_URL)/tareas/{tarea_id)", timeout=TIMEOUT)
+    respuesta. raise_for_status()
+    return respuesta.json()
+
+
 def eliminar(tarea_id: int):
     respuesta = requests.delete(f"{settings.API_URL}/tareas/{tarea_id}", timeout=TIMEOUT)
     respuesta.raise_for_status()
