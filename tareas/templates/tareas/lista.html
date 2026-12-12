@@ -14,9 +14,19 @@
          </p>
         {%endif%}
         {% for tarea in tareas %}
-        
         <div class="tarea {% if tarea.realizada %}hecha{% endif %}">
             {{ tarea.titulo }}
+            {% if not tarea.realizada %}
+              <form method="post" action="{% url 'completar' tarea.id %}">
+                {% csrf token %}
+                <button>Completar</button>
+                          </form>
+                          {% endif %}
+            <form method="post" action="{% url 'eliminar' tarea.id %}">
+                {% csrf_token %}
+                <button>Eliminar</button>
+                
+     
         </div>
     {% empty %}
         <p>No hay tareas.</p>
