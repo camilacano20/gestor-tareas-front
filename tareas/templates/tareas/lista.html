@@ -1,5 +1,5 @@
-{% load static %}
 <!DOCTYPE html>
+{% load static %}
 <html lang="es">
 <head>
     <title>Mis tareas</title>
@@ -10,29 +10,22 @@
     {% if error %} 
          <p class="error">
             {{error}}
-
          </p>
-        {%endif%}
-        {% for tarea in tareas %}
+    {%endif%}
+    {% for tarea in tareas %}
         <div class="tarea {% if tarea.realizada %}hecha{% endif %}">
             {{ tarea.titulo }}
-             {% if not tarea.realizada %}
+            {% if not tarea.realizada %}
                 <form method="post" action="{% url 'completar' tarea.id %}">
                     {% csrf_token %}
                     <button>Completar</button> 
                 </form>
             {% endif %}
-            {% if not tarea.realizada %}
-              <form method="post" action="{% url 'completar' tarea.id %}">
-                {% csrf token %}
-                <button>Completar</button>
-                          </form>
-                          {% endif %}
+            
             <form method="post" action="{% url 'eliminar' tarea.id %}">
                 {% csrf_token %}
                 <button>Eliminar</button>
-                
-     
+            </form>
         </div>
     {% empty %}
         <p>No hay tareas.</p>
@@ -43,6 +36,15 @@
         <input type="text" name="titulo" required minlength="3">
         <button type="submit">Agregar</button>
     </form>
+    {% if messages %}
+        <div class="alertas">
+            {% for message in messages %} 
+                <div class="alerta alerta-{{ message.tags }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
   </body>
 </html>
 

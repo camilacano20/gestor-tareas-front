@@ -19,3 +19,43 @@ body {
 .error {
     color: red;
 }
+
+.alertas {
+    position: fixed;
+    inset: auto 0 16px 0;      /* abajo, centrado */
+    margin-inline: auto;
+    width: min(600px, calc(100% - 32px));
+    z-index: 1000;
+ 
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+ 
+    pointer-events: none;
+}
+ 
+.alerta {
+    padding: 12px 16px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font-family: sans-serif;
+    animation: desaparecer 0.6s ease 5s forwards;
+ 
+    pointer-events: none;
+}
+ 
+.alerta-error {
+    background-color: #f8d7da;
+    color: #842029;
+    border-color: #f5c2c7;
+}
+ 
+.alerta-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+    border-color: #badbcc;
+}
+ 
+@keyframes desaparecer {
+    to { opacity: 0; }
+}

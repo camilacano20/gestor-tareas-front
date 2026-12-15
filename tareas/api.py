@@ -22,7 +22,7 @@ def completar(tarea_id):
     respuesta.raise_for_status()
 
 def obtener_tarea (tarea_id):
-    respuesta = requests.get(f"{settings.API_URL)/tareas/{tarea_id)", timeout=TIMEOUT)
+    respuesta = requests.get(f"{settings.API_URL}/tareas/{tarea_id}", timeout=TIMEOUT)
     respuesta. raise_for_status()
     return respuesta.json()
 
