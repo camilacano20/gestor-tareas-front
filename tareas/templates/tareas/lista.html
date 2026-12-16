@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
     <title>Mis tareas</title>
-    <link rel="stylesheet" href="{% static 'tareas/estilos.css' %}">
+    <link rel="stylesheet" href="{% static 'tareas/estilos.css' %}?v=2">
 </head>
 <body>
     <h1>Mis tareas</h1>
@@ -15,6 +15,7 @@
     {% for tarea in tareas %}
         <div class="tarea {% if tarea.realizada %}hecha{% endif %}">
             {{ tarea.titulo }}
+            <div class="botones">
             {% if not tarea.realizada %}
                 <form method="post" action="{% url 'completar' tarea.id %}">
                     {% csrf_token %}
@@ -26,6 +27,7 @@
                 {% csrf_token %}
                 <button>Eliminar</button>
             </form>
+            </div>
         </div>
     {% empty %}
         <p>No hay tareas.</p>
