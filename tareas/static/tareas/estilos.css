@@ -59,3 +59,22 @@ body {
 @keyframes desaparecer {
     to { opacity: 0; }
 }
+
+.botones {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.botones button {
+  background: #118b4c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+
+.botones form:last-child button {
+  background: #dc3545;
+}
