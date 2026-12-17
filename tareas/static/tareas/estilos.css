@@ -66,7 +66,7 @@ body {
   gap: 8px;
 }
 
-.botones button {
+button {
   background: #118b4c;
   color: white;
   border: none;
@@ -75,6 +75,13 @@ body {
   cursor: pointer;
 }
 
-.botones form:last-child button {
+.boton-eliminar {
   background: #dc3545;
+}
+
+ .boton-agregar {
+    background: blue;
+    color: white;;
+    font-weight: bold;
+    font-size: 15px;
 }
